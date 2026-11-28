@@ -4,12 +4,6 @@
 # zim の初期化や補完モジュールが Homebrew 配下のバイナリを探すより前に PATH を通す
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
-# /usr/local/share/zsh/site-functions に古い Intel Homebrew 時代のダングリング
-# シンボリックリンク (_brew) が残っており、zim の completion モジュールが
-# compinit 前に行う fpath 内ファイルの mtime チェックで失敗し、compinit 自体が
-# 実行されなくなる (compdef が定義されない) 問題があるため fpath から除外する。
-fpath=(${fpath:#/usr/local/share/zsh/site-functions})
-
 # Docker CLI 補完。Docker Desktop は .zshrc 末尾に compinit 付きで追記するが、
 # zim が compinit を実行済みで二重呼び出しの警告が出るため、zim 初期化より前に
 # fpath だけ追加し、compinit は zim に任せる。追記された場合は削除すること。
