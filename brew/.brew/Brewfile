@@ -52,6 +52,8 @@ brew "gcc"
 brew "gd"
 # GNU database manager
 brew "gdbm"
+# GitHub command-line tool
+brew "gh"
 # Access GitHub's .gitignore boilerplates
 brew "gibo"
 # Kubernetes package manager
