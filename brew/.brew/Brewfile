@@ -16,8 +16,6 @@ brew "aspell"
 brew "autoconf"
 # Tool for generating GNU Standards-compliant Makefiles
 brew "automake"
-# Microsoft Azure CLI 2.0
-brew "azure-cli"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # High performance key/value database
@@ -32,8 +30,6 @@ brew "cairo"
 brew "coreutils"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
-# Program that can automate interactive applications
-brew "expect"
 # Modern, maintained replacement for ls
 brew "eza"
 # Simple, fast and user-friendly alternative to find
@@ -60,8 +56,6 @@ brew "gibo"
 brew "helm"
 # Improved colored diff
 brew "icdiff"
-# C/C++ and Java libraries for Unicode and globalization
-brew "icu4c@77"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
 # Kubernetes command-line interface
@@ -96,8 +90,6 @@ brew "nmap"
 brew "node"
 # Swiss-army knife of markup format conversion
 brew "pandoc"
-# Perl compatible regular expressions library
-brew "pcre"
 # Highly capable, feature-rich programming language
 brew "perl"
 # General-purpose scripting language
@@ -111,15 +103,15 @@ brew "protobuf"
 # Password generator
 brew "pwgen"
 # Interpreted, interactive, object-oriented programming language
-brew "python@3.10"
-# Interpreted, interactive, object-oriented programming language
 brew "python@3.11"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.13"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Readline wrapper: adds readline support to tools that lack it
 brew "rlwrap"
 # Powerful, clean, object-oriented scripting language
-brew "ruby", link: false
+brew "ruby"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
@@ -148,6 +140,8 @@ cask "accordance"
 cask "alfred"
 # Application uninstaller
 cask "appcleaner"
+# Microsoft Azure CLI 2.0
+cask "azure-cli"
 # Display management tool
 cask "betterdisplay"
 # OpenAI's official ChatGPT desktop app
