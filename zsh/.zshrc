@@ -253,6 +253,28 @@ alias pw='pwgen -1s 12 | tr -d "\n" | pbcopy'
 # .DS_Store 削除
 alias delds='find . -name ".DS_Store" -type f -print -delete'
 
+# 色付きのまま less で見る (例: ul rg client)
+# macOS 標準の expect で、コマンドに端末へ出力していると判断させる。
+# less を閉じたら、コマンドも終了させる
+ul() {
+  /usr/bin/expect -- <(print -r -- '
+    log_user 0
+    set stty_init -opost
+    set timeout -1
+    spawn -noecho {*}$argv
+    fconfigure $spawn_id -encoding binary
+    fconfigure stdout -encoding binary -translation binary
+    expect {
+      -re {.+} {
+        if {[catch {puts -nonewline $expect_out(buffer); flush stdout}]} { exit 0 }
+        exp_continue
+      }
+      eof
+    }
+    exit [lindex [wait] 3]
+  ') "$@" |& less -SR
+}
+
 # -----------------
 # anyframe
 # -----------------
