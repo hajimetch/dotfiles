@@ -255,9 +255,10 @@ alias delds='find . -name ".DS_Store" -type f -print -delete'
 
 # 色付きのまま less で見る (例: ul rg client)
 # macOS 標準の expect で、コマンドに端末へ出力していると判断させる。
-# less を閉じたら、コマンドも終了させる
+# less を閉じたら、コマンドも終了させる。
+# ls -G のエイリアスは ul では使われないため、CLICOLOR で ls に色を付ける
 ul() {
-  /usr/bin/expect -- <(print -r -- '
+  CLICOLOR=1 /usr/bin/expect -- <(print -r -- '
     log_user 0
     set stty_init -opost
     set timeout -1
