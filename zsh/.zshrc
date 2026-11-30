@@ -219,17 +219,8 @@ fi
 # -----------------
 # 基本エイリアス
 # -----------------
-if [[ $(uname) == 'Darwin' ]]; then
-    # macOS用 (BSD ls)
-    alias ls='ls -G'
-    alias ll='ls -lG'
-    alias la='ls -laG'
-else
-    # Linux用 (GNU ls)
-    alias ls='ls --color=auto'
-    alias ll='ls -l --color=auto'
-    alias la='ls -la --color=auto'
-fi
+# ls の色や ll などは zim の utility モジュールに任せ、ないものだけ追加する
+alias la='ll -A'
 
 # 安全対策 (上書き・削除前の確認)
 alias cp='cp -i'
@@ -256,8 +247,8 @@ alias delds='find . -name ".DS_Store" -type f -print -delete'
 # 色付きのまま less で見る (例: ul rg client)
 # macOS 標準の expect で、コマンドに端末へ出力していると判断させる。
 # less を閉じたら、コマンドも終了させる。
-# ls -G のエイリアスは ul では使われないため、CLICOLOR で ls に色を付ける
-ul() {
+# zim の設定がなくても ls に色が付くよう、CLICOLOR も渡す
+function ul {
   CLICOLOR=1 /usr/bin/expect -- <(print -r -- '
     log_user 0
     set stty_init -opost
@@ -275,6 +266,8 @@ ul() {
     exit [lindex [wait] 3]
   ') "$@" |& less -SR
 }
+# 末尾の空白により、次の単語のエイリアスも展開される (例: ul ll)
+alias ul='ul '
 
 # -----------------
 # anyframe
