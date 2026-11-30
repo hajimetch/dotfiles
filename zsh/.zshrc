@@ -7,14 +7,18 @@ typeset -gU cdpath fpath mailpath path PATH FPATH
 # zim の初期化や補完モジュールが Homebrew 配下のバイナリを探すより前に PATH を通す。
 # fpath にも Homebrew の補完を追加するので、compinit (zim) より前に置くこと
 eval "$(/opt/homebrew/bin/brew shellenv)"
-# 自分で管理するパスはここに追加する。
+# 自分で管理するパスはここに、優先したい順に追加する。
+# (N-/) を付けたものは、フォルダがあるときだけ追加される。
+# $path より前に書くと、ログインシェルかどうかに関係なく順番が揃う。
 # /usr/local/bin には Docker Desktop などのコマンドが入る。
 # 同名のコマンドは Homebrew 版を優先するため、Homebrew より後ろに置く
 path=(
-  $HOME/.bin
-  $HOME/.local/bin
-  $path
+  $HOME/.bin(N-/)
+  $HOME/.local/bin(N-/)
+  ${ASDF_DATA_DIR:-$HOME/.asdf}/shims(N-/)
+  /opt/homebrew/{bin,sbin}(N-/)
   /usr/local/{bin,sbin}(N-/)
+  $path
   $HOME/.docker/bin(N-/)
 )
 
@@ -290,13 +294,6 @@ eval "$(starship init zsh)"
 # direnv
 if (( $+commands[direnv] )); then
     eval "$(direnv hook zsh)"
-fi
-
-# asdf
-if [[ -f /opt/homebrew/opt/asdf/libexec/asdf.sh ]]; then
-  . /opt/homebrew/opt/asdf/libexec/asdf.sh
-elif [[ -f $HOME/.asdf/asdf.sh ]]; then
-  . $HOME/.asdf/asdf.sh
 fi
 
 # kubectl
