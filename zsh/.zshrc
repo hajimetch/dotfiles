@@ -220,7 +220,7 @@ fi
 # 基本エイリアス
 # -----------------
 # ls の色や ll などは zim の utility モジュールに任せ、ないものだけ追加する
-alias la='ll -A'
+alias la='ls -a'
 
 # 安全対策 (上書き・削除前の確認)
 alias cp='cp -i'
