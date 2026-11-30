@@ -1,8 +1,22 @@
 # -----------------
-# Homebrew
+# PATH
 # -----------------
-# zim の初期化や補完モジュールが Homebrew 配下のバイナリを探すより前に PATH を通す
+# .zshrc はシェルを開くたびに読まれ、ツールも末尾に export PATH=... を追記するため、
+# path / PATH の両方を対象に重複を除去しておく
+typeset -gU cdpath fpath mailpath path PATH FPATH
+# zim の初期化や補完モジュールが Homebrew 配下のバイナリを探すより前に PATH を通す。
+# fpath にも Homebrew の補完を追加するので、compinit (zim) より前に置くこと
 eval "$(/opt/homebrew/bin/brew shellenv)"
+# 自分で管理するパスはここに追加する。
+# /usr/local/bin には Docker Desktop などのコマンドが入る。
+# 同名のコマンドは Homebrew 版を優先するため、Homebrew より後ろに置く
+path=(
+  $HOME/.bin
+  $HOME/.local/bin
+  $path
+  /usr/local/{bin,sbin}(N-/)
+  $HOME/.docker/bin(N-/)
+)
 
 # Docker CLI 補完。Docker Desktop は .zshrc 末尾に compinit 付きで追記するが、
 # zim が compinit を実行済みで二重呼び出しの警告が出るため、zim 初期化より前に
@@ -157,16 +171,6 @@ export LESS='-g -i -M -r -S -w -z-4'
 if (( $#commands[(i)lesspipe(|.sh)] )); then
   export LESSOPEN="| /usr/bin/env $commands[(i)lesspipe(|.sh)] %s 2>&-"
 fi
-
-# path 配列の重複を除去しつつ ~/.bin 等を追加
-typeset -gU cdpath fpath mailpath path
-path=(
-  /usr/local/{bin,sbin}
-  $HOME/.bin
-  $HOME/.local/bin
-  $path
-  $HOME/.docker/bin(N-/)
-)
 
 # -----------------
 # 履歴設定
