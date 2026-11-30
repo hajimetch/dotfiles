@@ -165,6 +165,7 @@ path=(
   $HOME/.bin
   $HOME/.local/bin
   $path
+  $HOME/.docker/bin(N-/)
 )
 
 # -----------------
