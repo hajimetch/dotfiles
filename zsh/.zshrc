@@ -162,7 +162,6 @@ export EDITOR='vim'             # デフォルトエディタ
 export PAGER='less'
 export BROWSER='open'
 export PIPENV_VENV_IN_PROJECT=1
-export TCLLIBPATH="/usr/local/lib"
 
 # Claude Code: エラーレポート・アンケート・/feedback を無効化
 # (DISABLE_TELEMETRY / CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC は advisor と自動アップデートを止めるため使わない)
